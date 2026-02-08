@@ -1,16 +1,16 @@
 # Endterm Project API (Spring Boot)
 
-This is the endterm transformation of Assignment 3/4 into a **Spring Boot RESTful API** with:
+This is the endterm project using:
 - Layered architecture (Controller → Service → Repository → Database)
-- Creational Design Patterns (**Singleton**, **Factory**, **Builder**)
+- Creational Design Patterns 
 - Component Principles (REP/CCP/CRP) reflected by the package layout
 - Global exception handling with REST error responses
 - SQLite database (via JDBC)
 
 ## Domain
-A small learning platform backend:
+A learning platform backend:
 - **Instructors**
-- **Courses** (abstract base type) with subtypes:
+- **Courses** with subtypes:
   - `VideoCourse`
   - `LiveCourse`
 - **Enrollments** linking students to courses
@@ -21,7 +21,6 @@ A small learning platform backend:
 Prereqs: Java 17+ and Maven.
 
 ```bash
-cd endterm-project-api
 mvn spring-boot:run
 ```
 
@@ -41,13 +40,6 @@ Database:
 - `PUT /api/instructors/{id}`
 - `DELETE /api/instructors/{id}`
 
-Example: create instructor
-```bash
-curl -X POST http://localhost:8080/api/instructors \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Dr. Smith"}'
-```
-
 ### Courses
 - `GET /api/courses`
 - `GET /api/courses/{id}`
@@ -55,31 +47,6 @@ curl -X POST http://localhost:8080/api/instructors \
 - `PUT /api/courses/{id}`
 - `DELETE /api/courses/{id}`
 
-Example: create VIDEO course
-```bash
-curl -X POST http://localhost:8080/api/courses \
-  -H "Content-Type: application/json" \
-  -d '{
-        "name":"Java JDBC",
-        "price":120,
-        "type":"VIDEO",
-        "instructorId":1,
-        "videoHours":10
-      }'
-```
-
-Example: create LIVE course
-```bash
-curl -X POST http://localhost:8080/api/courses \
-  -H "Content-Type: application/json" \
-  -d '{
-        "name":"Design Patterns Live",
-        "price":150,
-        "type":"LIVE",
-        "instructorId":1,
-        "liveSessions":6
-      }'
-```
 
 ### Enrollments
 - `GET /api/enrollments`
@@ -87,29 +54,11 @@ curl -X POST http://localhost:8080/api/courses \
 - `POST /api/enrollments`
 - `PUT /api/enrollments/{id}`
 - `DELETE /api/enrollments/{id}`
-
-Example: enroll student 100 into course 1
-```bash
-curl -X POST http://localhost:8080/api/enrollments \
-  -H "Content-Type: application/json" \
-  -d '{"studentId":100, "courseId":1}'
-```
-
+- 
 ---
 
 ## Error Handling
 All errors are returned as JSON via `@ControllerAdvice` (`GlobalExceptionHandler`).
-
-Example (404):
-```json
-{
-  "timestamp": "2026-02-08T12:00:00Z",
-  "status": 404,
-  "error": "Not Found",
-  "message": "Course not found: 999",
-  "path": "/api/courses/999"
-}
-```
 
 ---
 
@@ -158,4 +107,4 @@ See `src/main/resources/schema.sql`.
 ---
 
 ## Reflection
-Migrating from a console JDBC app to Spring Boot required clear separation of responsibilities and consistent error handling. Using DTOs kept the API stable even when domain objects evolved, and creational patterns helped make object construction/creation explicit in a REST architecture.
+Migrating from a console JDBC app to Spring Boot required me to learn new skills about GET/POST commands. Using DTOs kept the API stable even when domain objects evolved, and creational patterns helped make object construction/creation explicit in a REST architecture.
